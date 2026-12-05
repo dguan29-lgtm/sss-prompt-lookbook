@@ -2,6 +2,8 @@
 
 > **Curated AI Cinema & Visual Prompt Directory** — 从 1,281 条原始创作手稿中去重精编出 **1,172** 组高成片率配方，覆盖 **12 大视觉场景**，内置逐秒镜头时间轴、多维模块拼装、变量实时改词与本地成图对照。
 
+**在线访问地址**：[https://dguan29-lgtm.github.io/sss-prompt-lookbook/](https://dguan29-lgtm.github.io/sss-prompt-lookbook/)
+
 ![SSS Lookbook — Editorial Gallery 现代画廊模式](assets/preview.jpg)
 
 ![SSS Lookbook — Cinema Noir 暗房胶片模式](assets/preview-noir.jpg)
