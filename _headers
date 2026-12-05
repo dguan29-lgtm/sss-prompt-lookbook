@@ -1,0 +1,5 @@
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/visuals/*
+  Cache-Control: public, max-age=2592000, immutable

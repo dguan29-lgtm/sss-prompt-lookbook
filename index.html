@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="gallery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSS Lookbook · 导演分镜与视觉提示词画册</title>
+  <meta name="description" content="收录 1,172 条去重精编 AI 视频分镜与视觉提示词，覆盖 12 大创作场景，内置逐秒时间轴拆解、多维模块拼装、变量实时改词与本地图文对照。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SSS Lookbook · 导演分镜与视觉提示词画册" />
+  <meta property="og:description" content="1,172 组高成片率 AI 视频分镜与视觉配方 · 12 大场景画册 · 逐秒运镜时间轴与实时改词工坊" />
+  <meta property="og:image" content="assets/preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF441F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body id="top">
+  <!-- 杂志刊头顶栏（Editorial Masthead） -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-left">
+        <a class="brand" href="#top" aria-label="返回顶部">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-word">SSS</span>
+          <span class="brand-slash">/</span>
+          <span class="brand-sub">LOOKBOOK</span>
+        </a>
+
+        <nav class="channel-nav" id="channel-nav" aria-label="策展频道">
+          <button class="channel-btn active" type="button" data-channel="all">
+            <span>全部画册</span>
+            <em id="ch-all-cnt">1,172</em>
+          </button>
+          <button class="channel-btn" type="button" data-channel="timeline">
+            <span>视频时间轴</span>
+            <em id="ch-timeline-cnt">171</em>
+          </button>
+          <button class="channel-btn" type="button" data-channel="refs">
+            <span>多图参考</span>
+            <em id="ch-refs-cnt">405</em>
+          </button>
+          <button class="channel-btn" type="button" data-channel="dims">
+            <span>多维拼装</span>
+            <em id="ch-dims-cnt">21</em>
+          </button>
+          <button class="channel-btn" type="button" data-channel="fav">
+            <span>收藏与创作</span>
+            <em id="ch-fav-cnt">0</em>
+          </button>
+        </nav>
+      </div>
+
+      <div class="masthead-right">
+        <button id="cmdk-btn" class="mast-tool" type="button" title="全局命令与快搜 (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.65-3.65"></path></svg>
+          <span>快搜</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button id="cart-top-btn" class="mast-tool" type="button" title="打开创作脚本篮">
+          <span>脚本篮</span>
+          <span id="cart-count-badge" class="mast-badge">0</span>
+        </button>
+
+        <button id="theme-switch-btn" class="mast-tool" type="button" title="在画廊暖白与暗房黑金之间切换">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-switch-label">暗房模式</span>
+        </button>
+
+        <button id="random-btn" class="btn-accent" type="button">抽一张灵感 ✦</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 非对称时尚画报封面舞台（Editorial Cover Hero） -->
+    <section class="editorial-hero" aria-label="画册封面">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-tag">ISSUE 2026.12</span>
+          <span class="kicker-sep">·</span>
+          <span>CURATED AI CINEMA &amp; VISUAL ARCHIVE</span>
+        </div>
+
+        <h1 class="hero-headline">
+          导演级分镜与<br />
+          <span class="headline-serif">Visual Prompts</span> 视觉画册
+        </h1>
+
+        <p class="hero-lead">
+          从 1,281 条原始创作手稿中去重精编出 <strong>1,172</strong> 组高成片率配方。内置逐秒镜头时间轴、多维模块开关、变量实时改词与本地成图对照。
+        </p>
+
+        <!-- 首屏黄金位搜索框 -->
+        <div class="hero-search-wrap" id="hero-search-wrap">
+          <div class="hero-search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.65-3.65"></path></svg>
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="搜索画面、运镜、风格或模型（支持 -排除词，如：雨夜 -恐怖）"
+              aria-label="搜索提示词"
+            />
+            <button id="clear-search" class="clear-x" type="button" aria-label="清空" hidden>×</button>
+            <kbd class="slash-kbd">/</kbd>
+          </div>
+
+          <div id="search-history-pop" class="dropdown-pop history-pop" hidden>
+            <div class="pop-head">
+              <span>最近搜索</span>
+              <button id="clear-history-btn" type="button">清空</button>
+            </div>
+            <div id="history-list" class="pop-chips"></div>
+          </div>
+
+          <div class="quick-prompts" id="quick-prompts">
+            <span class="qp-label">热门灵感：</span>
+            <button type="button" class="qp-chip" data-quick-tag="一镜到底">#一镜到底</button>
+            <button type="button" class="qp-chip" data-quick-tag="MAPPA赛璐璐">#MAPPA赛璐璐</button>
+            <button type="button" class="qp-chip" data-quick-tag="UE5 3A级">#UE5 3A级</button>
+            <button type="button" class="qp-chip" data-quick-tag="胶片纪实">#胶片纪实</button>
+            <button type="button" class="qp-chip" data-quick-tag="国风古韵">#国风古韵</button>
+          </div>
+        </div>
+
+        <div class="hero-stats-bar">
+          <div class="stat-cell">
+            <strong id="stat-total">1,172</strong>
+            <span>精编提示词</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-cell">
+            <strong id="stat-shots">171</strong>
+            <span>逐秒分镜脚本</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-cell">
+            <strong>38.7万</strong>
+            <span>纯净语料字数</span>
+          </div>
+          <button id="create-btn" class="vault-entry-btn" type="button">＋ 新建 / 资产备份</button>
+        </div>
+      </div>
+
+      <!-- 右侧：真实高清摄影大片舞台 + 悬浮主编实时分镜卡 -->
+      <div class="hero-stage">
+        <div class="stage-frame">
+          <img
+            id="hero-stage-img"
+            class="stage-photo"
+            src="assets/visuals/hero-editorial.jpg"
+            alt="SSS Studio 视觉艺术主画报"
+          />
+          <div class="stage-vignette" aria-hidden="true"></div>
+
+          <div class="stage-top-badges">
+            <span class="stage-pill">CURATOR’S SPOTLIGHT</span>
+            <span class="stage-mono" id="spotlight-serial">NO.0005</span>
+          </div>
+
+          <!-- 左下悬浮可交互主编推荐卡片 -->
+          <div class="spotlight-float" id="spotlight-card">
+            <div class="sf-head">
+              <div class="sf-meta">
+                <span class="sf-cat" id="spotlight-cat">视频分镜</span>
+                <span class="sf-badge" id="spotlight-badge">15s · 8 镜</span>
+              </div>
+              <button id="spotlight-shuffle" class="sf-refresh" type="button" title="换一组主推灵感">换一张 ↻</button>
+            </div>
+            <h2 class="sf-title" id="spotlight-title">正在载入精选分镜…</h2>
+            <p class="sf-excerpt" id="spotlight-excerpt"></p>
+            <div class="sf-foot">
+              <span class="sf-model" id="spotlight-model"></span>
+              <button id="spotlight-open" class="sf-open-btn" type="button">进入导演工坊 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 12 大场景图文画册长廊（Visual Category Lookbook） -->
+    <section class="lookbook-section" aria-label="12 大创作场景画册">
+      <div class="section-bar">
+        <div class="section-bar-left">
+          <span class="eyebrow">COLLECTIONS</span>
+          <h2 class="section-heading">按视觉场景翻阅画册</h2>
+        </div>
+        <div class="strip-arrows">
+          <button id="strip-left" class="arrow-btn" type="button" aria-label="向左滚动">←</button>
+          <button id="strip-right" class="arrow-btn" type="button" aria-label="向右滚动">→</button>
+        </div>
+      </div>
+
+      <div class="lookbook-strip" id="lookbook-strip" role="tablist" aria-label="场景分类"></div>
+    </section>
+
+    <!-- 3. 杂志级图文混排配方画廊（Editorial Recipe Feed） -->
+    <section id="library" class="feed-section" aria-label="提示词配方画廊">
+      <div class="feed-toolbar" id="feed-toolbar">
+        <div class="toolbar-left">
+          <div id="results-meta" class="results-meta">正在整理画册…</div>
+          <div id="active-filters" class="active-filters"></div>
+        </div>
+
+        <div class="toolbar-right">
+          <!-- 模型与风格高级筛选浮层 -->
+          <div class="pop-anchor">
+            <button id="filter-pop-btn" class="control-pill" type="button" aria-expanded="false">
+              <span id="filter-pop-label">模型与风格筛选</span>
+              <span>▾</span>
+            </button>
+            <div id="filter-pop" class="dropdown-pop wide-pop" hidden>
+              <div class="pop-head">
+                <span>适用模型族群</span>
+                <button id="clear-fam-btn" type="button">不限</button>
+              </div>
+              <div id="family-list" class="pop-chips"></div>
+
+              <div class="pop-head" style="margin-top:14px">
+                <span>高频视觉风格</span>
+                <button id="clear-tag-btn" type="button">不限</button>
+              </div>
+              <div id="hot-tags" class="pop-chips"></div>
+
+              <div class="pop-head" style="margin-top:14px">
+                <span>个人资产视图</span>
+              </div>
+              <div class="pop-chips" id="personal-views">
+                <button class="pop-chip active" type="button" data-scope-pick="all">全部馆藏</button>
+                <button class="pop-chip" type="button" data-scope-pick="fav">收藏夹</button>
+                <button class="pop-chip" type="button" data-scope-pick="custom">我的创作</button>
+                <button class="pop-chip" type="button" data-scope-pick="hascover">已绑本地出图</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 排序切换 -->
+          <div class="sort-segmented" role="group" aria-label="排序方式">
+            <button class="sort-opt active" type="button" data-sort="recommended">主编推荐</button>
+            <button class="sort-opt" type="button" data-sort="default">原始编号</button>
+            <button class="sort-opt" type="button" data-sort="long">长篇详尽</button>
+            <button class="sort-opt" type="button" data-sort="frequent">我的常用</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图文混排卡片画廊 -->
+      <div id="grid" class="recipe-grid" aria-live="polite"></div>
+
+      <div id="empty" class="empty-state" hidden>
+        <div id="empty-title" class="empty-title">未找到匹配的提示词配方</div>
+        <div id="empty-desc" class="empty-desc">尝试更换搜索词，或清空当前筛选条件</div>
+        <button id="reset-btn" class="btn-outline" type="button">重置全部筛选</button>
+      </div>
+
+      <div id="load-wrap" class="load-wrap" hidden>
+        <button id="load-more" class="btn-outline" type="button">
+          <span>继续翻阅下一页</span>
+          <span id="load-remaining" class="muted-mono"></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       详情导演工坊弹窗（正文阅读 / 分镜时间轴 / 多维拼装 / 本地效果图 / 平台改词）
+       ====================================================================== -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-panel" id="modal-panel">
+      <div class="modal-head">
+        <div class="modal-head-main">
+          <div class="modal-meta-row">
+            <span id="modal-cat" class="meta-accent"></span>
+            <span id="modal-serial" class="muted-mono"></span>
+            <button id="modal-model" class="meta-chip" type="button" title="按此模型筛选"></button>
+            <span id="modal-modality" class="meta-soft"></span>
+            <span id="modal-section" class="meta-soft" hidden></span>
+          </div>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+
+        <div class="modal-head-actions">
+          <button id="modal-share" class="icon-btn" type="button" aria-label="复制直达链接" title="复制直达链接">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          </button>
+          <button id="modal-cart-btn" class="icon-btn" type="button" aria-label="加入脚本篮" title="加入创作脚本篮">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </button>
+          <button id="modal-fav" class="icon-btn" type="button" aria-label="收藏" title="收藏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </button>
+          <button id="modal-delete-custom" class="icon-btn icon-btn-danger" type="button" aria-label="删除个人条目" title="删除此个人提示词" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          </button>
+          <button id="modal-close" class="icon-btn" type="button" aria-label="关闭" title="关闭 (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-bar">
+        <div class="studio-tabs" id="studio-tabs" role="tablist">
+          <button class="studio-tab active" type="button" data-tab="text">正文阅读</button>
+          <button class="studio-tab" type="button" data-tab="timeline" id="tab-timeline" hidden>分镜时间轴</button>
+          <button class="studio-tab" type="button" data-tab="dims" id="tab-dims" hidden>多维拼装</button>
+        </div>
+
+        <div class="studio-tools">
+          <button id="cover-upload-trigger" class="tool-pill" type="button" title="绑定本地效果图（支持拖拽或 Ctrl+V 粘贴截图）">绑定本地出图</button>
+          <input id="cover-file-input" type="file" accept="image/*" hidden />
+          <button id="mixer-toggle" class="tool-pill tool-pill-accent" type="button">改词 &amp; 平台语法</button>
+        </div>
+      </div>
+
+      <div id="cover-zone" class="cover-zone" hidden>
+        <div class="cover-preview-wrap" id="cover-preview-wrap" hidden>
+          <img id="cover-preview-img" class="cover-preview-img" alt="本地绑定效果图" />
+          <div class="cover-preview-actions">
+            <span class="muted-mono">本地实拍效果图 · IndexedDB 离线存储</span>
+            <button id="cover-replace-btn" type="button" class="mini-pill">更换图片</button>
+            <button id="cover-remove-btn" type="button" class="mini-pill mini-pill-danger">移除</button>
+          </div>
+        </div>
+        <div id="cover-dropzone" class="cover-dropzone" hidden>
+          将你的出图<strong>拖拽到此处</strong>、点击上传，或直接按 <kbd>Ctrl+V</kbd> 粘贴截图（替换默认场景图，纯本地保存）
+        </div>
+      </div>
+
+      <div id="mixer-drawer" class="mixer-drawer" hidden>
+        <div id="mixer-vars" class="mixer-vars"></div>
+        <div class="mixer-row">
+          <span class="mixer-label">平台语法</span>
+          <div class="mixer-chips" id="platform-chips">
+            <button class="m-chip active" type="button" data-platform="none">原始配方</button>
+            <button class="m-chip" type="button" data-platform="mj">Midjourney (--ar 16:9 --v 6.1)</button>
+            <button class="m-chip" type="button" data-platform="seedance">即梦 Seedance</button>
+            <button class="m-chip" type="button" data-platform="kling">可灵 Kling</button>
+            <button class="m-chip" type="button" data-platform="flux">Flux RAW</button>
+          </div>
+        </div>
+        <div class="mixer-row">
+          <span class="mixer-label">画幅增强</span>
+          <div class="mixer-chips" id="addon-chips">
+            <button class="m-chip" type="button" data-addon="16:9 电影宽屏比例">16:9 宽屏</button>
+            <button class="m-chip" type="button" data-addon="9:16 竖屏比例">9:16 竖屏</button>
+            <button class="m-chip" type="button" data-addon="3:4 海报竖版比例">3:4 海报</button>
+            <button class="m-chip" type="button" data-addon="高清4K电影质感，光影层次丰富">4K 电影感</button>
+            <button class="m-chip" type="button" data-addon="去噪点，画面干净锐利">去噪点</button>
+            <button class="m-chip" type="button" data-addon="无水印，无多余文字">无水印</button>
+          </div>
+          <button id="save-variant-btn" class="mini-pill mini-pill-accent" type="button">另存为我的版本</button>
+          <button id="mixer-reset" class="mini-pill" type="button">还原</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <div id="pane-text" class="modal-content"></div>
+        <div id="pane-timeline" class="timeline-pane" hidden></div>
+        <div id="pane-dims" class="dims-pane" hidden></div>
+      </div>
+
+      <footer class="modal-foot">
+        <div class="modal-foot-left">
+          <div class="pager" role="group" aria-label="翻阅">
+            <button id="modal-prev" class="pager-btn" type="button" title="上一条 (←)">←</button>
+            <span id="modal-index" class="pager-index">1 / 1</span>
+            <button id="modal-next" class="pager-btn" type="button" title="下一条 (→)">→</button>
+          </div>
+          <button id="modal-shuffle" class="mini-pill" type="button">再抽一条</button>
+          <span id="modal-count" class="muted-mono"></span>
+        </div>
+
+        <div class="modal-foot-right">
+          <div class="mode-switch" role="group" aria-label="复制格式">
+            <button id="mode-clean" class="mode-btn active" type="button">纯净正文</button>
+            <button id="mode-raw" class="mode-btn" type="button">原始手稿</button>
+          </div>
+          <button id="modal-copy" class="btn-accent btn-sm" type="button">复制提示词</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 右侧脚本篮抽屉 -->
+  <div id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="创作脚本篮" hidden>
+    <div id="cart-backdrop" class="modal-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3>创作脚本篮</h3>
+          <p class="drawer-sub">组合多条分镜与提示词，一键打包项目脚本</p>
+        </div>
+        <button id="cart-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="cart-list" class="cart-list"></div>
+      <div class="drawer-foot">
+        <div class="drawer-export-row">
+          <button id="cart-copy-all" class="btn-accent btn-sm" type="button">合并复制全部</button>
+          <button id="cart-export-md" class="mini-pill" type="button">导出 MD</button>
+          <button id="cart-export-json" class="mini-pill" type="button">导出 JSON</button>
+        </div>
+        <button id="cart-clear" class="ghost-link" type="button">清空脚本篮</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 新建提示词 & 个人资产备份模态框 -->
+  <div id="create-modal" class="modal" role="dialog" aria-modal="true" aria-label="新建提示词与资产备份" hidden>
+    <div id="create-backdrop" class="modal-backdrop"></div>
+    <div class="modal-panel create-panel">
+      <div class="modal-head">
+        <div>
+          <span class="meta-accent">PERSONAL STUDIO</span>
+          <h2 class="modal-title">新建提示词与资产备份</h2>
+        </div>
+        <button id="create-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="create-form" class="create-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-title">标题</label>
+            <input id="new-title" type="text" required placeholder="例如：雨夜霓虹摩托追逐一镜到底" />
+          </div>
+          <div class="form-group">
+            <label for="new-cat">场景分类</label>
+            <select id="new-cat"></select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="new-model">适用模型</label>
+            <input id="new-model" type="text" value="我的创作" placeholder="如：Seedance / H3 / MJ" />
+          </div>
+          <div class="form-group">
+            <label for="new-tags">风格标签（逗号分隔）</label>
+            <input id="new-tags" type="text" placeholder="如：手持运镜, 低角度仰拍" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-content">提示词正文</label>
+          <textarea id="new-content" rows="7" required placeholder="粘贴或编写你的提示词…"></textarea>
+        </div>
+        <div class="vault-backup-box">
+          <div>
+            <strong>个人资产全量备份</strong>
+            <p>一键导出或恢复你的收藏、自定义/衍生条目、脚本篮与本地出图（JSON）</p>
+          </div>
+          <div class="vault-backup-btns">
+            <button id="backup-export-btn" class="mini-pill" type="button">导出备份</button>
+            <button id="backup-import-btn" class="mini-pill" type="button">导入恢复</button>
+            <input id="backup-file-input" type="file" accept="application/json,.json" hidden />
+          </div>
+        </div>
+        <div class="create-foot">
+          <button id="create-cancel" class="mini-pill" type="button">取消</button>
+          <button class="btn-accent btn-sm" type="submit">保存至我的画册</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 全局 ⌘K 命令面板 -->
+  <div id="cmdk-modal" class="cmdk-modal" role="dialog" aria-modal="true" aria-label="全局命令面板" hidden>
+    <div id="cmdk-backdrop" class="modal-backdrop"></div>
+    <div class="cmdk-panel">
+      <div class="cmdk-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.65-3.65"></path></svg>
+        <input id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="输入命令或搜索提示词（如：暗房、抽卡、时间轴、水墨）…" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdk-results" class="cmdk-results"></div>
+      <div class="cmdk-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 执行</span>
+        <span><kbd>Ctrl+K</kbd> 随时呼出</span>
+      </div>
+    </div>
+  </div>
+
+  <button id="to-top" class="to-top" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+  <script src="assets/storage.js"></script>
+  <script src="assets/prompts.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
